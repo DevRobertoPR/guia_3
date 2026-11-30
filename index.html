@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía 3: Conceptos fundamentales de programación, con ejemplos en Python y comparaciones con PSeInt.">
+  <title>Conceptos fundamentales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra fina de progreso de lectura de la sección actual -->
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <!-- ================= MENÚ LATERAL ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Menú de temas">
+    <div class="brand">
+      <h2 class="brand-title">Conceptos fundamentales</h2>
+      <p class="brand-sub">Guía 3 · Python, paso a paso</p>
+    </div>
+    <nav class="nav" aria-label="Temas de la guía">
+      <!-- El menú se genera desde script.js a partir de las secciones -->
+      <ul id="navList" class="nav-list"></ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-progress-text"><span>Tu avance</span><span id="sideProgressText">0%</span></div>
+      <div class="meter" role="progressbar" aria-label="Avance total" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sideMeter">
+        <div class="meter-fill" id="sideMeterFill"></div>
+      </div>
+      <p class="sidebar-detail" id="sideDetail"></p>
+      <button type="button" class="link-btn" id="resetBtn">Reiniciar mi progreso</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menú de temas" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="topbar-title" id="topbarTitle">Conceptos fundamentales</div>
+      <div class="topbar-progress">
+        <span id="topProgressText">0%</span>
+        <div class="meter"><div class="meter-fill" id="topMeterFill"></div></div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <noscript>
+        <div class="callout warn"><strong>Se necesita JavaScript.</strong> Activa JavaScript en tu navegador para ver la guía.</div>
+      </noscript>
+
+      <section class="panel" id="modulo-1" data-nav="Identificadores y nombres de variables" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 1</span>
+          <h1>Identificadores y nombres de variables</h1>
+          <p class="lead">Cómo elegir buenos nombres para tus variables.</p>
+        </header>
+<div class="card"><h2>¿Qué es un identificador?</h2><p>Un <strong>identificador</strong> es el nombre que le damos a algo en el programa. Cuando ese algo es una variable, el identificador es su nombre. Piensa en una <strong>etiqueta pegada a una caja</strong>: la etiqueta te dice qué hay dentro.</p><p><strong>¿Para qué sirve?</strong> Para guardar y volver a usar datos. Un buen nombre hace que el código se entienda solo.</p></div><div class="card"><h2>Reglas para nombrar variables en Python</h2><div class="table-wrap"><table><thead><tr><th>Regla</th><th>Válido</th><th>Inválido</th></tr></thead><tbody><tr><td>Puede tener letras, números y guion bajo <code>_</code></td><td><code>edad_2</code></td><td><code>edad-2</code></td></tr><tr><td>No puede comenzar con un número</td><td><code>nombre1</code></td><td><code>1nombre</code></td></tr><tr><td>No puede contener espacios</td><td><code>nombre_usuario</code></td><td><code>nombre usuario</code></td></tr><tr><td>No puede ser una palabra reservada</td><td><code>clase</code></td><td><code>class</code></td></tr><tr><td>Distingue mayúsculas de minúsculas</td><td><code>edad</code> y <code>Edad</code> son distintas</td><td>—</td></tr><tr><td>Conviene que sea descriptivo</td><td><code>precio_producto</code></td><td><code>x</code>, <code>pp</code></td></tr></tbody></table></div><div class="callout warn"><strong>Palabras reservadas</strong> son las que Python ya usa con un significado propio, por ejemplo: <code>if</code>, <code>else</code>, <code>while</code>, <code>for</code>, <code>class</code>, <code>def</code>, <code>True</code>, <code>False</code>, <code>None</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>in</code>.</div></div><div class="card"><h2>Ejemplos correctos</h2><pre data-code="py">nombre = "Carlos"
+edad_usuario = 20
+precio_producto = 150.50</pre><div class="parts"><div class="part"><span class="part-token">nombre_usuario</span><p>Nombre descriptivo con guion bajo: convención <strong>snake_case</strong> (todo en minúsculas y palabras unidas con _).</p></div><div class="part"><span class="part-token">=</span><p>Operador de asignación: guarda el dato de la derecha en la variable.</p></div><div class="part"><span class="part-token">"Carlos"</span><p>El dato que se guarda (una cadena de texto).</p></div></div></div><div class="card"><h2>Ejemplos incorrectos y su corrección</h2><pre data-code="py">2nombre = "Carlos"
+nombre usuario = "Carlos"
+class = 10</pre><div class="table-wrap"><table><thead><tr><th>Incorrecto</th><th>Por qué falla</th><th>Corregido</th></tr></thead><tbody><tr><td><code>2nombre</code></td><td>Empieza con un número</td><td><code>nombre2</code></td></tr><tr><td><code>nombre usuario</code></td><td>Tiene un espacio</td><td><code>nombre_usuario</code></td></tr><tr><td><code>class</code></td><td>Es una palabra reservada</td><td><code>clase</code> o <code>numero_clase</code></td></tr></tbody></table></div><pre data-code="py">nombre2 = "Carlos"
+nombre_usuario = "Carlos"
+clase = 10</pre></div><div class="card"><h2>Mayúsculas y minúsculas</h2><pre data-code="py">edad = 20
+Edad = 25
+EDAD = 30
+
+print(edad, Edad, EDAD)</pre><pre data-code="out">20 25 30</pre><p>Son <strong>tres variables diferentes</strong>, porque Python distingue entre mayúsculas y minúsculas. Evita este tipo de nombres: confunden.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> las reglas son parecidas (letras, números y guion bajo, sin espacios y sin empezar con número). En su configuración habitual, PSeInt <strong>no</strong> distingue entre mayúsculas y minúsculas; Python sí.</div><div class="callout warn"><strong>Errores comunes:</strong> empezar con número, dejar espacios, usar una palabra reservada, escribir <code>Edad</code> cuando la variable se llamaba <code>edad</code>.</div><div class="callout"><strong>Practica este módulo:</strong> ejercicios de nivel 1 y 2 de la sección Ejercicios.</div>
+      </section>
+
+      <section class="panel" id="modulo-2" data-nav="Operadores aritméticos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 2</span>
+          <h1>Operadores aritméticos</h1>
+          <p class="lead">Las operaciones matemáticas que Python puede realizar.</p>
+        </header>
+<div class="card"><h2>¿Qué son?</h2><p>Los <strong>operadores aritméticos</strong> son símbolos que hacen operaciones matemáticas con números o con variables. Sirven para calcular totales, promedios, descuentos y mucho más.</p></div><div class="table-wrap"><table><caption>Operadores aritméticos de Python</caption><thead><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>Suma</td><td><code>10 + 5</code></td><td>15</td></tr><tr><td><code>-</code></td><td>Resta</td><td><code>10 - 5</code></td><td>5</td></tr><tr><td><code>*</code></td><td>Multiplicación</td><td><code>10 * 5</code></td><td>50</td></tr><tr><td><code>/</code></td><td>División</td><td><code>10 / 5</code></td><td>2.0</td></tr><tr><td><code>//</code></td><td>División entera</td><td><code>10 // 3</code></td><td>3</td></tr><tr><td><code>%</code></td><td>Módulo (residuo)</td><td><code>10 % 3</code></td><td>1</td></tr><tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 3</code></td><td>8</td></tr></tbody></table></div><div class="card"><h2>Los tres que suelen confundirse</h2><div class="parts"><div class="part"><span class="part-token">/ vs //</span><p><code>/</code> siempre da un decimal: <code>10 / 4</code> es <code>2.5</code>. <code>//</code> descarta la parte decimal: <code>10 // 4</code> es <code>2</code>.</p></div><div class="part"><span class="part-token">%</span><p>Da el <strong>residuo</strong> de una división. <code>10 % 3</code> es 1 porque 3 cabe 3 veces en 10 (9) y sobra 1. Si el residuo es 0, el número es divisible; por eso <code>n % 2 == 0</code> indica un número par.</p></div><div class="part"><span class="part-token">**</span><p>Eleva a una potencia: <code>2 ** 3</code> es 2 x 2 x 2 = 8.</p></div></div></div><div class="card"><h2>Con variables</h2><pre data-code="py">a = 17
+b = 5
+
+print(a + b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** 2)</pre><pre data-code="out">22
+3.4
+3
+2
+289</pre><ol class="steps"><li>Se guardan 17 en <code>a</code> y 5 en <code>b</code>.</li><li><code>a + b</code> es 17 + 5 = 22.</li><li><code>a / b</code> es 17 / 5 = 3.4 (decimal).</li><li><code>a // b</code>: 5 cabe 3 veces en 17, así que da 3.</li><li><code>a % b</code>: 3 x 5 = 15 y sobran 2, así que da 2.</li><li><code>a ** 2</code> es 17 x 17 = 289.</li></ol></div><h2>Pruébalo tú</h2><div class="tester" data-tool="arith"></div><div class="callout"><strong>Comparación con PSeInt:</strong> en PSeInt la potencia se escribe con <code>^</code>, el residuo con <code>%</code> o <code>MOD</code>, y no existe <code>//</code> (se usa <code>trunc(a / b)</code>).</div><div class="callout warn"><strong>Errores comunes:</strong> dividir entre cero (<code>ZeroDivisionError</code>), confundir <code>/</code> con <code>//</code> y olvidar que <code>/</code> siempre devuelve decimal.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 1 y 6.</div>
+      </section>
+
+      <section class="panel" id="modulo-3" data-nav="Jerarquía de operaciones" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 3</span>
+          <h1>Jerarquía de operaciones</h1>
+          <p class="lead">El orden en que Python resuelve una expresión.</p>
+        </header>
+<div class="card"><h2>El orden de resolución</h2><p>Cuando una expresión tiene varias operaciones, Python no siempre va de izquierda a derecha. Sigue un orden de prioridad:</p><ol class="steps"><li><strong>Paréntesis</strong> <code>( )</code></li><li><strong>Potencias</strong> <code>**</code></li><li><strong>Multiplicación, división, división entera y módulo</strong> <code>* / // %</code></li><li><strong>Suma y resta</strong> <code>+ -</code></li></ol><p>Las operaciones del <strong>mismo nivel</strong> se resuelven de izquierda a derecha.</p></div><div class="card"><h2>Ejemplo 1: sin paréntesis</h2><pre data-code="py">resultado = 5 + 3 * 2
+print(resultado)</pre><pre data-code="out">11</pre><p>Primero se hace <code>3 * 2 = 6</code> (la multiplicación va antes) y luego <code>5 + 6 = 11</code>. No es 16, porque no se suma primero.</p></div><div class="card"><h2>Ejemplo 2: con paréntesis</h2><pre data-code="py">resultado = (5 + 3) * 2
+print(resultado)</pre><pre data-code="out">16</pre><p>Los paréntesis tienen la prioridad más alta: primero <code>5 + 3 = 8</code> y luego <code>8 * 2 = 16</code>. Los paréntesis te permiten cambiar el orden.</p></div><div class="card"><h2>Más ejemplos paso a paso</h2><div class="table-wrap"><table><thead><tr><th>Expresión</th><th>Pasos</th><th>Resultado</th></tr></thead><tbody><tr><td><code>2 ** 3 * 2</code></td><td>2 ** 3 = 8; 8 * 2 = 16</td><td>16</td></tr><tr><td><code>10 - 4 / 2</code></td><td>4 / 2 = 2.0; 10 - 2.0 = 8.0</td><td>8.0</td></tr><tr><td><code>20 % 6 + 2 * 3</code></td><td>20 % 6 = 2; 2 * 3 = 6; 2 + 6 = 8</td><td>8</td></tr></tbody></table></div></div><div class="card"><h2>Predice el resultado</h2><p>Antes de abrir cada respuesta, calcula el resultado en tu cabeza.</p><details class="reveal"><summary><code>3 + 4 * 2</code></summary><div>Primero 4 * 2 = 8 y luego 3 + 8 = <strong>11</strong>.</div></details><details class="reveal"><summary><code>(3 + 4) * 2</code></summary><div>Primero 3 + 4 = 7 y luego 7 * 2 = <strong>14</strong>.</div></details><details class="reveal"><summary><code>2 + 3 ** 2</code></summary><div>Primero 3 ** 2 = 9 y luego 2 + 9 = <strong>11</strong>.</div></details><details class="reveal"><summary><code>100 / 10 / 5</code></summary><div>Mismo nivel: de izquierda a derecha. 100 / 10 = 10.0 y 10.0 / 5 = <strong>2.0</strong>.</div></details></div><div class="callout"><strong>Comparación con PSeInt:</strong> PSeInt respeta la misma jerarquía (con <code>^</code> para la potencia).</div><div class="callout warn"><strong>Error común:</strong> olvidar los paréntesis. Para calcular un promedio, <code>a + b / 2</code> es incorrecto; lo correcto es <code>(a + b) / 2</code>.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 1 y 6.</div>
+      </section>
+
+      <section class="panel" id="modulo-4" data-nav="Operadores de comparación o relacionales" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 4</span>
+          <h1>Operadores de comparación o relacionales</h1>
+          <p class="lead">Comparar valores para obtener True o False.</p>
+        </header>
+<div class="card"><h2>¿Qué son?</h2><p>Los <strong>operadores de comparación</strong> comparan dos valores y producen un resultado <strong>booleano</strong>: <code>True</code> (verdadero) o <code>False</code> (falso). Un valor booleano responde una pregunta de sí o no.</p></div><div class="table-wrap"><table><caption>Operadores de comparación</caption><thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>==</code></td><td>Igual que</td><td><code>5 == 5</code></td><td>True</td></tr><tr><td><code>!=</code></td><td>Diferente de</td><td><code>5 != 3</code></td><td>True</td></tr><tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>8 &gt; 5</code></td><td>True</td></tr><tr><td><code>&lt;</code></td><td>Menor que</td><td><code>3 &lt; 7</code></td><td>True</td></tr><tr><td><code>&gt;=</code></td><td>Mayor o igual que</td><td><code>5 &gt;= 5</code></td><td>True</td></tr><tr><td><code>&lt;=</code></td><td>Menor o igual que</td><td><code>4 &lt;= 6</code></td><td>True</td></tr></tbody></table></div><div class="card"><h2>= asigna, == compara</h2><pre data-code="py">edad = 18
+print(edad == 18)
+print(edad == 20)</pre><pre data-code="out">True
+False</pre><div class="parts"><div class="part"><span class="part-token">edad = 18</span><p><strong>Asigna</strong>: guarda 18 en la variable. No pregunta nada.</p></div><div class="part"><span class="part-token">edad == 18</span><p><strong>Compara</strong>: pregunta si <code>edad</code> vale 18. Produce <code>True</code> o <code>False</code>.</p></div></div></div><div class="card"><h2>Guardar el resultado de una comparación</h2><pre data-code="py">resultado = 10 &gt; 5
+print(resultado)</pre><pre data-code="out">True</pre><p>Se evalúa <code>10 &gt; 5</code> (es verdadero) y ese valor booleano se guarda en <code>resultado</code>. Estos valores son los que usan las <strong>estructuras de decisión y los ciclos</strong> de la Guía 2:</p><pre data-code="py">edad = 20
+if edad &gt;= 18:
+    print("Mayor de edad")</pre></div><div class="callout"><strong>Comparación con PSeInt:</strong> en PSeInt se compara con <code>=</code> y <code>&lt;&gt;</code>, y se asigna con <code>&lt;-</code>. En Python se asigna con <code>=</code> y se compara con <code>==</code> y <code>!=</code>.</div><div class="callout warn"><strong>Errores comunes:</strong> usar <code>=</code> dentro de un <code>if</code> (da <code>SyntaxError</code>) y comparar valores de distinto tipo: <code>"5" == 5</code> da <code>False</code>, porque una es cadena y la otra número.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 2 y 9.</div>
+      </section>
+
+      <section class="panel" id="modulo-5" data-nav="Operadores lógicos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 5</span>
+          <h1>Operadores lógicos</h1>
+          <p class="lead">Combinar condiciones con and, or y not.</p>
+        </header>
+<div class="card"><h2>¿Qué son y para qué sirven?</h2><p>Los <strong>operadores lógicos</strong> combinan o invierten valores booleanos para construir condiciones más completas.</p><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significa</th><th>Analogía</th></tr></thead><tbody><tr><td><code>and</code></td><td>Ambas condiciones deben ser verdaderas</td><td>Para entrar necesitas boleto <strong>y</strong> credencial</td></tr><tr><td><code>or</code></td><td>Al menos una debe ser verdadera</td><td>Puedes pagar con efectivo <strong>o</strong> con tarjeta</td></tr><tr><td><code>not</code></td><td>Invierte el valor</td><td>Si <strong>no</strong> llueve, salgo</td></tr></tbody></table></div></div><div class="card"><h2>Tabla de verdad de AND</h2><div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>A and B</th></tr></thead><tbody><tr><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td></tr><tr><td>False</td><td>False</td><td>False</td></tr></tbody></table></div><p>Solo es verdadera cuando <strong>las dos</strong> son verdaderas. Cotidiano: solo ganas el premio si cumples el requisito A y el B.</p><div class="truth" data-op="and"></div></div><div class="card"><h2>Tabla de verdad de OR</h2><div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>A or B</th></tr></thead><tbody><tr><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td></tr></tbody></table></div><p>Solo es falsa cuando <strong>las dos</strong> son falsas. Cotidiano: basta con que tengas una forma de pago.</p><div class="truth" data-op="or"></div></div><div class="card"><h2>Tabla de verdad de NOT</h2><div class="table-wrap"><table><thead><tr><th>A</th><th>not A</th></tr></thead><tbody><tr><td>True</td><td>False</td></tr><tr><td>False</td><td>True</td></tr></tbody></table></div><p>Cambia el valor por su opuesto. Cotidiano: si es verdad que llueve, entonces «no llueve» es falso.</p><div class="truth" data-op="not"></div></div><div class="card"><h2>Ejemplos prácticos</h2><pre data-code="py">edad = 20
+tiene_credencial = True
+
+puede_entrar = edad &gt;= 18 and tiene_credencial
+
+print(puede_entrar)</pre><pre data-code="out">True</pre><p><code>edad &gt;= 18</code> es True y <code>tiene_credencial</code> es True, así que <code>True and True</code> da True.</p><pre data-code="py">tiene_efectivo = False
+tiene_tarjeta = True
+
+puede_pagar = tiene_efectivo or tiene_tarjeta
+
+print(puede_pagar)</pre><pre data-code="out">True</pre><p><code>False or True</code> da True: con una condición verdadera basta.</p><pre data-code="py">llueve = False
+
+no_llueve = not llueve
+
+print(no_llueve)</pre><pre data-code="out">True</pre></div><div class="card"><h2>Combinar comparación y lógica</h2><pre data-code="py">edad = 30
+print(edad &gt;= 18 and edad &lt;= 65)</pre><pre data-code="out">True</pre><p>Primero se evalúan las comparaciones (<code>True</code> y <code>True</code>) y después el <code>and</code>. Orden de prioridad: primero <code>not</code>, luego <code>and</code> y al final <code>or</code>.</p></div><div class="card"><h2>Predice el resultado</h2><details class="reveal"><summary><code>True and False or True</code></summary><div><code>and</code> va antes: <code>True and False</code> = False. Luego <code>False or True</code> = <strong>True</strong>.</div></details><details class="reveal"><summary><code>not (5 &gt; 3)</code></summary><div><code>5 &gt; 3</code> es True y <code>not True</code> es <strong>False</strong>.</div></details><details class="reveal"><summary><code>7 &lt; 5 or 4 == 4</code></summary><div>False or True = <strong>True</strong>.</div></details></div><div class="callout"><strong>Comparación con PSeInt:</strong> <code>and</code> es <code>Y</code>, <code>or</code> es <code>O</code> y <code>not</code> es <code>NO</code> (o <code>~</code>).</div><div class="callout warn"><strong>Errores comunes:</strong> escribir <code>edad &gt;= 18 and &lt;= 65</code> (falta repetir <code>edad</code>) o <code>x == 1 or 2</code> (debe ser <code>x == 1 or x == 2</code>).</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 2, 9 y 13.</div>
+      </section>
+
+      <section class="panel" id="modulo-6" data-nav="Índices en programación" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 6</span>
+          <h1>Índices en programación</h1>
+          <p class="lead">Cómo ubicar un elemento dentro de una cadena o lista.</p>
+        </header>
+<div class="card"><h2>¿Qué es un índice?</h2><p>Un <strong>índice</strong> es el número de posición de un elemento dentro de una estructura. Es como el número de asiento en un cine: sirve para señalar exactamente cuál quieres. <strong>Python empieza a contar desde 0</strong>, no desde 1.</p></div><div class="card"><h2>Índices en cadenas</h2><pre data-code="py">palabra = "PYTHON"
+
+print(palabra[0])
+print(palabra[1])
+print(palabra[5])</pre><pre data-code="out">P
+Y
+N</pre><div class="idx"><div class="idx-col"><span class="idx-item">P</span><span class="idx-pos">0</span><span class="idx-neg">-6</span></div><div class="idx-col"><span class="idx-item">Y</span><span class="idx-pos">1</span><span class="idx-neg">-5</span></div><div class="idx-col"><span class="idx-item">T</span><span class="idx-pos">2</span><span class="idx-neg">-4</span></div><div class="idx-col"><span class="idx-item">H</span><span class="idx-pos">3</span><span class="idx-neg">-3</span></div><div class="idx-col"><span class="idx-item">O</span><span class="idx-pos">4</span><span class="idx-neg">-2</span></div><div class="idx-col"><span class="idx-item">N</span><span class="idx-pos">5</span><span class="idx-neg">-1</span></div></div><p class="muted idx-cap">Fila de arriba: elemento. Azul: índice positivo. Gris: índice negativo.</p><p><code>palabra[0]</code> es la primera letra y <code>palabra[5]</code> la sexta (la última). En una cadena de 6 letras, los índices válidos van del 0 al 5.</p></div><div class="card"><h2>Índices negativos</h2><pre data-code="py">palabra = "PYTHON"
+
+print(palabra[-1])
+print(palabra[-2])</pre><pre data-code="out">N
+O</pre><p>Los índices negativos cuentan desde el final: <code>-1</code> es el último elemento, <code>-2</code> el penúltimo, y así sucesivamente (ver la fila gris de la tabla de arriba).</p></div><div class="card"><h2>Índices en listas</h2><pre data-code="py">frutas = ["manzana", "pera", "uva", "naranja"]
+
+print(frutas[0])
+print(frutas[2])
+print(frutas[-1])</pre><pre data-code="out">manzana
+uva
+naranja</pre><div class="idx"><div class="idx-col"><span class="idx-item">manzana</span><span class="idx-pos">0</span><span class="idx-neg">-4</span></div><div class="idx-col"><span class="idx-item">pera</span><span class="idx-pos">1</span><span class="idx-neg">-3</span></div><div class="idx-col"><span class="idx-item">uva</span><span class="idx-pos">2</span><span class="idx-neg">-2</span></div><div class="idx-col"><span class="idx-item">naranja</span><span class="idx-pos">3</span><span class="idx-neg">-1</span></div></div><p class="muted idx-cap">Fila de arriba: elemento. Azul: índice positivo. Gris: índice negativo.</p><p><strong>Diferencia:</strong> en una cadena, un índice devuelve <em>un carácter</em>; en una lista devuelve <em>un elemento</em>, que puede ser de cualquier tipo.</p></div><div class="card"><h2>Error común: IndexError</h2><pre data-code="py">frutas = ["manzana", "pera", "uva"]
+print(frutas[3])</pre><pre data-code="out">IndexError: list index out of range</pre><p>La lista tiene 3 elementos (índices 0, 1 y 2). El índice 3 no existe. <strong>Corrección:</strong> usa un índice entre 0 y <code>len(frutas) - 1</code>, o <code>-1</code> para el último.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> en PSeInt las posiciones de los arreglos normalmente empiezan en 1 (según la configuración). Recuerda que en Python empiezan en 0.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 3, 4 y 7.</div>
+      </section>
+
+      <section class="panel" id="modulo-7" data-nav="Slicing en Python" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 7</span>
+          <h1>Slicing en Python</h1>
+          <p class="lead">Extraer una parte de una cadena o de una lista.</p>
+        </header>
+<div class="card"><h2>¿Qué es el slicing?</h2><p>El <strong>slicing</strong> («rebanar») permite obtener un fragmento de una cadena o de una lista. Es como cortar una rebanada de pan.</p><pre data-code="py">estructura[inicio:fin:paso]</pre><div class="parts"><div class="part"><span class="part-token">inicio</span><p>Índice donde empieza la extracción (se incluye).</p></div><div class="part"><span class="part-token">fin</span><p>Índice donde termina, <strong>sin incluirlo</strong>.</p></div><div class="part"><span class="part-token">paso</span><p>Cuántas posiciones avanza cada vez (opcional; si es negativo, recorre al revés).</p></div></div></div><div class="card"><h2>Slicing en cadenas</h2><pre data-code="py">texto = "PROGRAMACION"
+
+print(texto[0:4])
+print(texto[4:8])
+print(texto[:5])
+print(texto[5:])
+print(texto[:])
+print(texto[::2])
+print(texto[::-1])</pre><pre data-code="out">PROG
+RAMA
+PROGR
+AMACION
+PROGRAMACION
+PORMCO
+NOICAMARGORP</pre><div class="idx"><div class="idx-col"><span class="idx-item">P</span><span class="idx-pos">0</span></div><div class="idx-col"><span class="idx-item">R</span><span class="idx-pos">1</span></div><div class="idx-col"><span class="idx-item">O</span><span class="idx-pos">2</span></div><div class="idx-col"><span class="idx-item">G</span><span class="idx-pos">3</span></div><div class="idx-col"><span class="idx-item on">R</span><span class="idx-pos">4</span></div><div class="idx-col"><span class="idx-item on">A</span><span class="idx-pos">5</span></div><div class="idx-col"><span class="idx-item on">M</span><span class="idx-pos">6</span></div><div class="idx-col"><span class="idx-item on">A</span><span class="idx-pos">7</span></div><div class="idx-col"><span class="idx-item">C</span><span class="idx-pos">8</span></div><div class="idx-col"><span class="idx-item">I</span><span class="idx-pos">9</span></div><div class="idx-col"><span class="idx-item">O</span><span class="idx-pos">10</span></div><div class="idx-col"><span class="idx-item">N</span><span class="idx-pos">11</span></div></div><p class="muted idx-cap">Fila de arriba: elemento. Azul: índice positivo. Gris: índice negativo.</p><p>Resaltado: el fragmento de <code>texto[4:8]</code> (índices 4, 5, 6 y 7; el 8 no se incluye).</p><div class="table-wrap"><table><thead><tr><th>Expresión</th><th>Qué toma</th><th>Resultado</th></tr></thead><tbody><tr><td><code>[0:4]</code></td><td>Índices 0, 1, 2, 3</td><td>PROG</td></tr><tr><td><code>[4:8]</code></td><td>Índices 4, 5, 6, 7</td><td>RAMA</td></tr><tr><td><code>[:5]</code></td><td>Desde el inicio hasta el índice 4</td><td>PROGR</td></tr><tr><td><code>[5:]</code></td><td>Desde el índice 5 hasta el final</td><td>AMACION</td></tr><tr><td><code>[:]</code></td><td>Todo</td><td>PROGRAMACION</td></tr><tr><td><code>[::2]</code></td><td>De 2 en 2: índices 0, 2, 4, 6, 8, 10</td><td>PORMCO</td></tr><tr><td><code>[::-1]</code></td><td>Al revés, de atrás hacia adelante</td><td>NOICAMARGORP</td></tr></tbody></table></div></div><div class="card"><h2>Slicing en listas</h2><pre data-code="py">numeros = [10, 20, 30, 40, 50, 60]
+
+print(numeros[1:4])
+print(numeros[:3])
+print(numeros[2:])
+print(numeros[::-1])</pre><pre data-code="out">[20, 30, 40]
+[10, 20, 30]
+[30, 40, 50, 60]
+[60, 50, 40, 30, 20, 10]</pre><div class="idx"><div class="idx-col"><span class="idx-item">10</span><span class="idx-pos">0</span></div><div class="idx-col"><span class="idx-item on">20</span><span class="idx-pos">1</span></div><div class="idx-col"><span class="idx-item on">30</span><span class="idx-pos">2</span></div><div class="idx-col"><span class="idx-item on">40</span><span class="idx-pos">3</span></div><div class="idx-col"><span class="idx-item">50</span><span class="idx-pos">4</span></div><div class="idx-col"><span class="idx-item">60</span><span class="idx-pos">5</span></div></div><p class="muted idx-cap">Fila de arriba: elemento. Azul: índice positivo. Gris: índice negativo.</p><p>Resaltado: <code>numeros[1:4]</code> toma los índices 1, 2 y 3. <strong>El índice final (4) no se incluye.</strong></p></div><h2>Pruébalo tú</h2><p>Cambia el texto y los números para ver el resultado. Deja un campo vacío para omitirlo.</p><div class="tester" data-tool="slice"></div><div class="callout"><strong>Comparación con PSeInt:</strong> la función <code>Subcadena(texto, desde, hasta)</code> de PSeInt sí incluye la posición final; en Python el final no se incluye.</div><div class="callout warn"><strong>Errores comunes:</strong> creer que el índice final sí se incluye, y usar un paso de 0 (<code>ValueError</code>). Un slice fuera de rango no da error: devuelve lo que exista.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 5 y 7.</div>
+      </section>
+
+      <section class="panel" id="modulo-8" data-nav="Cadenas de texto (Strings)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 8</span>
+          <h1>Cadenas de texto (Strings)</h1>
+          <p class="lead">Cómo se guarda y se manipula el texto.</p>
+        </header>
+<div class="card"><h2>¿Qué es una cadena?</h2><p>Una <strong>cadena de texto</strong> (<code>str</code>) es una secuencia de caracteres entre comillas. Se almacena como una fila de caracteres, cada uno con su índice (como vimos en el módulo 6).</p><pre data-code="py">a = "Hola"
+b = 'Mundo'</pre><p>Puedes usar comillas <strong>dobles</strong> o <strong>simples</strong>, pero abrir y cerrar con la misma. Con una puedes escribir la otra dentro: <code>"It's"</code>.</p></div><div class="card"><h2>Operaciones básicas</h2><pre data-code="py">nombre = "Carlos"
+apellido = "Lopez"
+
+nombre_completo = nombre + " " + apellido
+
+print(nombre_completo)
+print(len(nombre_completo))
+print("ja" * 3)
+print(nombre_completo[0])
+print(nombre_completo[0:6])</pre><pre data-code="out">Carlos Lopez
+12
+jajaja
+C
+Carlos</pre><div class="table-wrap"><table><thead><tr><th>Operación</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>+</code></td><td>Concatenación: une cadenas (agrega <code>" "</code> para el espacio)</td></tr><tr><td><code>*</code></td><td>Repetición: repite la cadena</td></tr><tr><td><code>len()</code></td><td>Cuenta los caracteres, espacios incluidos (12)</td></tr><tr><td><code>[ ]</code></td><td>Índice: un carácter</td></tr><tr><td><code>[a:b]</code></td><td>Slicing: un fragmento</td></tr></tbody></table></div></div><div class="card"><h2>Las cadenas son inmutables</h2><p><strong>Inmutable</strong> significa que no se puede cambiar un carácter dentro de la cadena.</p><pre data-code="py">palabra = "Casa"
+palabra[0] = "M"</pre><pre data-code="out">TypeError: 'str' object does not support item assignment</pre><p><strong>Alternativa correcta:</strong> crear una cadena nueva.</p><pre data-code="py">palabra = "Casa"
+palabra = "M" + palabra[1:]
+print(palabra)</pre><pre data-code="out">Masa</pre></div><div class="callout"><strong>Comparación con PSeInt:</strong> en PSeInt se usa <code>Longitud(texto)</code> y <code>Concatenar(a, b)</code> (o <code>+</code>).</div><div class="callout warn"><strong>Error común:</strong> unir texto con número: <code>"Edad: " + 20</code> da <code>TypeError</code>. Solución: <code>"Edad: " + str(20)</code>.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 7, 11 y 12.</div>
+      </section>
+
+      <section class="panel" id="modulo-9" data-nav="Listas en Python" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 9</span>
+          <h1>Listas en Python</h1>
+          <p class="lead">Varios datos dentro de una sola variable.</p>
+        </header>
+<div class="card"><h2>¿Qué es una lista?</h2><p>Una <strong>lista</strong> guarda varios elementos en una sola variable, entre corchetes y separados por comas. Es como una lista de compras: un solo papel con muchos elementos, cada uno con su posición.</p><pre data-code="py">frutas = ["manzana", "pera", "uva"]</pre></div><div class="card"><h2>Operaciones con listas</h2><div class="table-wrap"><table><thead><tr><th>Operación</th><th>Código</th><th>Qué hace</th></tr></thead><tbody><tr><td>Acceder</td><td><code>frutas[0]</code></td><td>Primer elemento (también <code>frutas[-1]</code>)</td></tr><tr><td>Modificar</td><td><code>frutas[0] = "sandia"</code></td><td>Reemplaza un elemento</td></tr><tr><td>Agregar al final</td><td><code>frutas.append("naranja")</code></td><td>Añade un elemento</td></tr><tr><td>Insertar</td><td><code>frutas.insert(1, "kiwi")</code></td><td>Lo coloca en la posición 1</td></tr><tr><td>Eliminar por valor</td><td><code>frutas.remove("pera")</code></td><td>Quita ese elemento</td></tr><tr><td>Eliminar por posición</td><td><code>frutas.pop(0)</code></td><td>Quita y devuelve el elemento</td></tr><tr><td>Longitud</td><td><code>len(frutas)</code></td><td>Cantidad de elementos</td></tr></tbody></table></div></div><div class="card"><h2>Ejemplo paso a paso</h2><pre data-code="py">frutas = ["manzana", "pera", "uva"]
+
+frutas.append("naranja")
+frutas[0] = "sandia"
+
+print(frutas)
+print(len(frutas))</pre><pre data-code="out">['sandia', 'pera', 'uva', 'naranja']
+4</pre><ol class="steps"><li>Se crea la lista con 3 elementos.</li><li><code>append</code> agrega «naranja» al final; ahora hay 4.</li><li><code>frutas[0] = "sandia"</code> reemplaza «manzana» en la posición 0.</li><li><code>print</code> muestra la lista completa y <code>len</code> da 4.</li></ol><p>A diferencia de las cadenas, las listas son <strong>mutables</strong>: sus elementos sí se pueden cambiar.</p></div><div class="card"><h2>Recorrer una lista (introducción)</h2><pre data-code="py">frutas = ["manzana", "pera", "uva"]
+
+for fruta in frutas:
+    print(fruta)</pre><pre data-code="out">manzana
+pera
+uva</pre><p>Este ciclo <code>for</code> toma cada elemento, uno por uno, y lo guarda en <code>fruta</code>. Más adelante se profundiza en los ciclos.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> el equivalente más cercano son los arreglos (<code>Dimension</code>), que tienen tamaño fijo; las listas de Python pueden crecer y encogerse.</div><div class="callout warn"><strong>Errores comunes:</strong> quitar con <code>remove</code> algo que no está (<code>ValueError</code>), usar <code>pop</code> en una lista vacía o acceder a un índice inexistente (<code>IndexError</code>), y confundir <code>append</code> (al final) con <code>insert</code> (en una posición).</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 4, 8 y 14.</div>
+      </section>
+
+      <section class="panel" id="modulo-10" data-nav="Conversión de tipos de datos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 10</span>
+          <h1>Conversión de tipos de datos</h1>
+          <p class="lead">Cambiar un dato de un tipo a otro.</p>
+        </header>
+<div class="card"><h2>¿Por qué convertir?</h2><p>A veces un dato llega con el tipo equivocado: por ejemplo, el número <code>"20"</code> llega como texto. Para poder sumarlo o compararlo, hay que <strong>convertirlo</strong>.</p></div><div class="table-wrap"><table><thead><tr><th>Función</th><th>Conversión</th></tr></thead><tbody><tr><td><code>int()</code></td><td>Convierte a entero cuando es posible</td></tr><tr><td><code>float()</code></td><td>Convierte a decimal cuando es posible</td></tr><tr><td><code>str()</code></td><td>Convierte a cadena</td></tr><tr><td><code>bool()</code></td><td>Convierte a booleano</td></tr></tbody></table></div><div class="card"><h2>Ejemplos</h2><pre data-code="py">edad = "20"
+edad = int(edad)
+
+precio = 50
+precio_texto = str(precio)
+
+altura = "1.75"
+altura = float(altura)
+
+print(edad + 5)
+print(precio_texto + " pesos")
+print(altura * 2)</pre><pre data-code="out">25
+50 pesos
+3.5</pre><ol class="steps"><li><code>int("20")</code> convierte el texto en el número 20, y ya se puede sumar.</li><li><code>str(50)</code> convierte el número en texto "50", y ya se puede unir con otro texto.</li><li><code>float("1.75")</code> convierte el texto en el decimal 1.75.</li></ol><pre data-code="py">print(bool(0), bool(""), bool(5), bool("hola"))</pre><pre data-code="out">False False True True</pre><p><code>bool()</code> da False con el 0 y la cadena vacía, y True con casi todo lo demás.</p></div><div class="card"><h2>Conversión explícita y automática</h2><p><strong>Explícita:</strong> tú escribes <code>int()</code>, <code>float()</code>, etc. <strong>Automática:</strong> Python la hace solo cuando es seguro, por ejemplo <code>5 + 2.0</code> da <code>7.0</code>. Pero nunca convierte texto en número por su cuenta: <code>"5" + 2</code> da <code>TypeError</code>.</p></div><div class="card"><h2>Errores frecuentes</h2><pre data-code="py">int("hola")
+int("3.5")</pre><pre data-code="out">ValueError: invalid literal for int() with base 10: 'hola'</pre><p><code>int()</code> solo acepta texto que parezca un entero. Para <code>"3.5"</code> usa <code>float("3.5")</code>. Además, <code>int(3.9)</code> da 3: <strong>corta</strong> los decimales, no redondea.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> se usan <code>ConvertirANumero()</code> y <code>ConvertirATexto()</code>.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 10 y 11.</div>
+      </section>
+
+      <section class="panel" id="modulo-11" data-nav="Entrada y salida de datos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 11</span>
+          <h1>Entrada y salida de datos</h1>
+          <p class="lead">Pedir datos al usuario y mostrar resultados.</p>
+        </header>
+<div class="card"><h2>Entrada con input()</h2><pre data-code="py">nombre = input("Ingresa tu nombre: ")
+edad = int(input("Ingresa tu edad: "))
+
+print("Hola", nombre)
+print("Tu edad es:", edad)</pre><pre data-code="out">Ingresa tu nombre: Ana
+Ingresa tu edad: 20
+Hola Ana
+Tu edad es: 20</pre><div class="parts"><div class="part"><span class="part-token">input("...")</span><p>Muestra el mensaje, espera a que el usuario escriba y <strong>devuelve lo escrito como cadena</strong>.</p></div><div class="part"><span class="part-token">int( ... )</span><p>Convierte esa cadena en entero, para poder hacer cálculos.</p></div><div class="part"><span class="part-token">print("Hola", nombre)</span><p>La coma separa los valores y pone un espacio entre ellos.</p></div></div><div class="callout warn"><strong>Importante:</strong> <code>input()</code> siempre devuelve una cadena, incluso si el usuario escribe un número. Por eso <code>edad = input()</code> seguido de <code>edad + 1</code> da <code>TypeError</code>; hay que usar <code>int()</code>.</div></div><div class="card"><h2>f-strings</h2><pre data-code="py">nombre = "Ana"
+edad = 20
+
+print(f"Hola {nombre}, tienes {edad} años")</pre><pre data-code="out">Hola Ana, tienes 20 años</pre><p>La <code>f</code> antes de las comillas activa el f-string: lo que está entre llaves <code>{ }</code> se reemplaza por el valor de la variable. Es más cómodo que unir con <code>+</code> y no exige convertir números con <code>str()</code>.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> <code>Leer variable</code> equivale a <code>input()</code> y <code>Escribir</code> equivale a <code>print()</code>.</div><div class="callout warn"><strong>Errores comunes:</strong> olvidar <code>int()</code> al pedir un número, olvidar la <code>f</code> del f-string (se imprimen las llaves tal cual) y unir texto con número usando <code>+</code>.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 10, 11 y 14.</div>
+      </section>
+
+      <section class="panel" id="modulo-12" data-nav="Errores básicos y depuración" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 12</span>
+          <h1>Errores básicos y depuración</h1>
+          <p class="lead">Cómo leer un error y corregirlo.</p>
+        </header>
+<div class="card"><h2>Cinco errores muy comunes</h2><div class="table-wrap"><table><thead><tr><th>Error</th><th>Cuándo ocurre</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>La sintaxis está mal escrita</td></tr><tr><td><code>NameError</code></td><td>Se usa una variable que no existe o está mal escrita</td></tr><tr><td><code>TypeError</code></td><td>Se hace una operación entre tipos incompatibles</td></tr><tr><td><code>IndexError</code></td><td>Se accede a una posición que no existe</td></tr><tr><td><code>ValueError</code></td><td>Se convierte un valor con formato inesperado</td></tr></tbody></table></div></div><div class="card"><h2>SyntaxError</h2><pre data-code="py">print("Hola"</pre><pre data-code="out">SyntaxError: '(' was never closed</pre><p><strong>Por qué:</strong> falta cerrar el paréntesis. <strong>Corrección:</strong> <code>print("Hola")</code>.</p></div><div class="card"><h2>NameError</h2><pre data-code="py">nombre = "Ana"
+print(nmbre)</pre><pre data-code="out">NameError: name 'nmbre' is not defined</pre><p><strong>Por qué:</strong> la variable se llama <code>nombre</code>, no <code>nmbre</code>. <strong>Corrección:</strong> revisar cómo se escribió.</p></div><div class="card"><h2>TypeError</h2><pre data-code="py">print("Edad: " + 20)</pre><pre data-code="out">TypeError: can only concatenate str (not "int") to str</pre><p><strong>Por qué:</strong> no se puede unir texto con un número. <strong>Corrección:</strong> <code>print("Edad: " + str(20))</code> o <code>print("Edad:", 20)</code>.</p></div><div class="card"><h2>IndexError</h2><pre data-code="py">frutas = ["manzana", "pera"]
+print(frutas[5])</pre><pre data-code="out">IndexError: list index out of range</pre><p><strong>Por qué:</strong> solo existen los índices 0 y 1. <strong>Corrección:</strong> usar un índice válido.</p></div><div class="card"><h2>ValueError</h2><pre data-code="py">edad = int("veinte")</pre><pre data-code="out">ValueError: invalid literal for int() with base 10: 'veinte'</pre><p><strong>Por qué:</strong> «veinte» no tiene forma de número entero. <strong>Corrección:</strong> convertir solo texto como <code>"20"</code>.</p></div><div class="card"><h2>Cómo leer un mensaje de error</h2><ol class="steps"><li>Lee primero la <strong>última línea</strong>: dice el tipo de error y la causa.</li><li>Fíjate en el <strong>número de línea</strong> que indica Python.</li><li>Revisa esa línea (y a veces la anterior) buscando el problema.</li><li>Corrige, ejecuta de nuevo y repite si hace falta.</li></ol></div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios del nivel 3, que combinan todo lo aprendido.</div>
+      </section>
+
+      <section class="panel" id="ejercicios" data-nav="Ejercicios de práctica" data-kind="exercises">
+        <header class="panel-head">
+          <span class="eyebrow">Práctica</span>
+          <h1>Ejercicios de práctica</h1>
+          <p class="lead">Tres niveles: comprensión, aplicación e integración. Todos son de opción múltiple, con datos de ejemplo.</p>
+        </header>
+        <div class="callout">
+          <strong>Cómo funciona:</strong> lee el ejercicio, elige una opción y pulsa <em>Comprobar respuesta</em>. Si te atoras, usa <em>Ver pista</em>. La solución con su explicación está oculta y solo aparece si pulsas <em>Ver solución</em>. Si aciertas, el ejercicio se marca como completado; también puedes marcarlo manualmente.
+        </div>
+        <p id="exerciseSummary" class="muted"></p>
+        <div id="exerciseList"></div>
+      </section>
+
+      <!-- =====================================================
+           EVALUACIÓN FINAL (se genera desde script.js)
+           ===================================================== -->
+      <section class="panel" id="evaluacion" data-nav="Evaluación final" data-kind="quiz">
+        <header class="panel-head">
+          <span class="eyebrow">Evaluación</span>
+          <h1>Evaluación final</h1>
+          <p class="lead">Responde las preguntas de opción múltiple para comprobar lo que aprendiste.</p>
+        </header>
+        <p id="quizSummary" class="muted"></p>
+        <div id="quizBox"></div>
+      </section>
+
+      <!-- ================= NAVEGACIÓN ENTRE SECCIONES ================= -->
+      <nav class="pager" aria-label="Navegación entre secciones">
+        <button type="button" class="btn" id="prevBtn">← Anterior</button>
+        <div class="pager-mid">
+          <button type="button" class="btn btn-done" id="doneBtn">Marcar tema como completado</button>
+          <span class="muted small" id="pagerInfo"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="nextBtn">Siguiente →</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
